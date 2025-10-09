@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Тәртіптік жарғы • Одностраничный сайт</title>
+  <meta name="description" content="Қысқа әрі нақты сайт про Тәртіптік жарғы / Дисциплинарный устав: анықтама, жалпы ережелер, қолданылу аясы, марапаттар мен тәртіптік жазалар, типтік жағдайлар, мини‑квиз. Билингвально (қазақша/русский)." />
+  <meta name="theme-color" content="#0f172a" />
+  <style>
+    :root { --bg:#0b1020; --card:#0f172a; --text:#e5e7eb; --muted:#94a3b8; --accent:#22c55e; --blue:#60a5fa; --red:#ef4444; --radius:16px; }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Arial; background:radial-gradient(1200px 600px at 20% 0%,#0e1a3b 0%,var(--bg) 60%),var(--bg); color:var(--text)}
+    a{color:#93c5fd;text-decoration:none}a:hover{text-decoration:underline}
+    .wrap{max-width:980px;margin:0 auto;padding:14px}
+    header{position:sticky;top:0;backdrop-filter:blur(10px); background:rgba(2,6,23,.6); border-bottom:1px solid rgba(255,255,255,.06); z-index:5}
+    .top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0}
+    .brand{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.2px}
+    .logo{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),#34d399);color:#0b1020;font-weight:900}
+    .lang button{background:#1f2937;color:var(--text);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:8px 12px;font-weight:700;cursor:pointer}
+    .lang button:hover{background:#243041}
+    .hero{display:grid;gap:8px;padding:20px 0 8px 0}
+    h1{font-size:clamp(22px,4.5vw,32px);margin:0}
+    p.lead{color:var(--muted);margin:0;line-height:1.6}
+    .cards{display:grid;gap:12px;grid-template-columns:1fr}
+    @media(min-width:780px){.cards{grid-template-columns:1.1fr .9fr}}
+    .card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);padding:16px}
+    section{padding:14px 0}
+    h2{margin:0 0 8px 0;font-size:clamp(18px,4vw,24px)}
+    ul{margin:8px 0 0 18px;line-height:1.7}
+    .grid2{display:grid;gap:12px;grid-template-columns:1fr}
+    @media(min-width:780px){.grid2{grid-template-columns:1fr 1fr}}
+    .row{display:flex;gap:10px;flex-wrap:wrap}
+    .pill{padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.15);background:#0b1325;font-weight:700}
+    .ok{border-color:rgba(34,197,94,.5)} .no{border-color:rgba(239,68,68,.5)}
+    .qa{display:grid;gap:10px}
+    .qa .q{font-weight:800}
+    .quiz{display:grid;gap:8px}
+    .quiz button{width:100%;text-align:left}
+    .result{font-weight:800}
+    .btn{background:linear-gradient(90deg,var(--accent),var(--blue));color:#0b1020;border:none;border-radius:12px;padding:10px 14px;font-weight:800;cursor:pointer}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap top">
+      <div class="brand"><div class="logo">TJ</div><span id="brand">Тәртіптік жарғы</span></div>
+      <div class="lang">
+        <button id="kzBtn">Қазақша</button>
+        <button id="ruBtn">Русский</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1 id="title">Тәртіптік жарғы</h1>
+      <p class="lead" id="subtitle"></p>
+    </section>
+
+    <section class="cards">
+      <div class="card">
+        <h2 id="s1">Основы устава</h2>
+        <ul id="list1"></ul>
+      </div>
+      <div class="card">
+        <h2 id="s2">IT‑ракурс: кибердисциплина</h2>
+        <ul id="list2"></ul>
+      </div>
+      <div class="card">
+        <h2 id="sAwards">Марапат түрлері</h2>
+        <ul id="awardsList"></ul>
+      </div>
+      <div class="card">
+        <h2 id="sPun">Тәртіптік жаза түрлері</h2>
+        <ul id="punList"></ul>
+      </div>
+    </section>
+
+    <section class="grid2">
+      <div class="card">
+        <h2 id="s3">Типовые ситуации</h2>
+        <div class="qa" id="cases"></div>
+      </div>
+      <div class="card">
+        <h2 id="s4">Do / Don't</h2>
+        <div class="row" id="dos"></div>
+        <div class="row" id="donts" style="margin-top:6px"></div>
+      </div>
+    </section>
+
+    <section class="grid2">
+      <div class="card">
+        <h2 id="s5">Мини‑квиз (10 вопросов)</h2>
+        <div class="quiz" id="quiz"></div>
+        <div class="result" id="quizResult"></div>
+      </div>
+      <div class="card">
+        <h2 id="s6">Ресурсы</h2>
+        <ul id="links"></ul>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // ===== Content (по теме) =====
+    const content = {
+      kz: {
+        brand: "Тәртіптік жарғы",
+        title: "Тәртіптік жарғы",
+        subtitle: "Анықтама, жалпы ережелер, қолданылу аясы, марапаттар мен тәртіптік жазалар, типтік жағдайлар, мини‑квиз.",
+        s1: "Жарғы негіздері",
+        list1: [
+          "Тәртіптік жарғы — әскери тәртіптің мәні мен талаптары, марапаттау және жазалау шаралары, командирлердің құқықтары, шағым‑өтініштерді қарау тәртібі баяндалған құжат.",
+          "Әскери тәртіп — заңдар, жалпыәскери жарғылар және бұйрықтармен белгіленген қағидаларды қатаң сақтау.",
+          "Әскери тәртіп — жауынгерлік әзірлікті қамтамасыз ететін басты шарт, Отанға адалдық пен жеке жауапкершілікке негізделген.",
+          "Жарғы ҚК, басқа да әскерлер мен әскери құралымдарға және жиынға шақырылған әскери міндеттілерге қолданылады.",
+          "Жарғы 9 бөлімнен және шамамен 60 баптан тұрады."
+        ],
+        s2: "IT‑қыры: кибертәртіп",
+        list2: [
+          "Күмәнді хаттарды ашпау, ақпараттық қауіпсіздікке дереу хабарлау",
+          "Құпия деректерді жарияламау, рұқсат деңгейін сақтау",
+          "Күшті құпиясөздер және 2FA",
+          "Қызметтік құрылғыларда бөгде софт пен тасымалдағыштарды қолданбау",
+          "Фишинг пен әлеум. инженерияға сақ болу"
+        ],
+        sAwards: "Марапат түрлері",
+        awards: [
+          "Алғыс жариялау — тәртіптілік және жауапкершілік үшін",
+          "Құрмет грамотасы — жоғары нәтиже мен үлгілі тәртіп үшін",
+          "Ерте мерзімде демалыс — ынталандыру ретінде",
+          "Құнды сыйлық — айрықша еңбек не батылдық үшін",
+          "Кезектен тыс атақ (шен) — ерекше жетістік үшін",
+          "Мемлекеттік наградалар — орден, медаль және т.б.",
+          "Мерзімінен бұрын қызмет бабында жоғарылату"
+        ],
+        sPun: "Тәртіптік жаза түрлері",
+        punishments: [
+          "Ескерту — ұсақ тәртіп бұзушылық үшін",
+          "Сөгіс",
+          "Қатаң сөгіс",
+          "Кезекті демалыстан айыру",
+          "Қызметтен уақытша шектеу немесе төмендету",
+          "Кезекті әскери атақ беруден айыру (тоқтата тұру)",
+          "Әскери атақтан айыру",
+          "Қызметтен босату (әскерден шығару)"
+        ],
+        s3: "Типтік жағдайлар",
+        cases: [
+          {q:"Сапқа 2 минут кешігіп барасың. Не істейсің?", a:"Дереу келіп, кешіккеніңді рапортпен хабарлау."},
+          {q:"Казармада біреудің затын таптың.", a:"Кезекшіге хабарлап, тіркеу."},
+          {q:"Стрелкада қауіпсіздік бұзылды.", a:"Дереу тоқтатып, нұсқаушыға хабарлау."}
+        ],
+        s4: "Do / Don't",
+        dos: ["Бұйрықты нақты орында","Командаластарды құрметте","Жауапкершілікті мойында"],
+        donts: ["Жасырын бұзу","Кешігуге сылтау айту","Қауіпсіздікті елемеу"],
+        s5: "Мини‑квиз (10 сұрақ)",
+        quiz: [
+          {t:"Күмәнді хат келді. Не істейсің?", opts:["Ашамын","ИБ‑ге хабарлап, ашпаймын","Достарыма жіберемін"], ok:1},
+          {t:"Форма дұрыс емес киілген.", opts:["Бірден түзетемін","Стиль ғой","Елемеймін"], ok:0},
+          {t:"Кешіктім.", opts:["Жасырын кіріп кетем","Рапорт беремін","Досыма жүгінем"], ok:1},
+          {t:"Казармада біреудің затын таптың.", opts:["Аламын","Кезекшіге хабарлап, тіркеу","Достардан ғана сұраймын"], ok:1},
+          {t:"Полигонда қауіпсіздік бұзылды.", opts:["Елемеймін","Дереу тоқтатып, нұсқаушыға хабарлау","Әзілге айналдырамын"], ok:1},
+          {t:"Посты тастап кеткің келеді.", opts:["Ауыстыруды сұрап, рұқсатпен шығу","Тез кетіп қалу","Досым жасырын қарайды"], ok:0},
+          {t:"Жоғары шенді кірді.", opts:["Сәлем бермей отыра беремін","Еркін амандасамын","Рәсіммен сәлем беремін"], ok:2},
+          {t:"Отбой кезінде телефонда хабарлама келді.", opts:["Дереу жауап беремін","Телефонды өшіріп, тыныштық сақтаймын","Жасырын қолданамын"], ok:1},
+          {t:"Құпия деректермен не істейсің?", opts:["Жеке чатқа жіберемін","2FA бар корпоративтік сақтауға қоямын","Жеке флешкаға көшіремін"], ok:1},
+          {t:"Әлімжеттікке куә болдың.", opts:["Елемеймін","Тізбек бойынша не сенімді арнамен хабарлаймын","Видеоға түсіріп таратамын"], ok:1}
+        ],
+        s6: "Ресурстар",
+        links: [
+          {txt:"Біздің презентация (Canva)", href:"https://www.canva.com/design/DAG1HVESRV8/bKtfRwH1ThbKMyFDdEK3lg/view?utm_content=DAG1HVESRV8&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h2061857b3d"}
+        ]
+      },
+      ru: {
+        brand: "Тәртіптік жарғы",
+        title: "Дисциплинарный устав",
+        subtitle: "Определение, общие положения, область применения, поощрения и взыскания, типовые ситуации, мини‑квиз.",
+        s1: "Основы устава",
+        list1: [
+          "Тәртіптік жарғы — документ, где изложены смысл и требования воинской дисциплины, меры поощрения и взыскания, права командиров, порядок рассмотрения жалоб и обращений.",
+          "Воинская дисциплина — строгие и точные правила исполнения законов, уставов и приказов.",
+          "Дисциплина — один из ключевых факторов боеготовности; основана на личной ответственности за защиту РК и верности народу.",
+          "Устав применяется к военнослужащим ВС РК, другим войскам и воинским формированиям, а также к призванным на сборы.",
+          "Устав состоит из 9 разделов и около 60 статей."
+        ],
+        s2: "IT‑ракурс: кибердисциплина",
+        list2: [
+          "Не открывать подозрительные письма, немедленно сообщать ИБ",
+          "Не разглашать конфиденциальные данные, соблюдать уровни доступа",
+          "Надёжные пароли и 2FA",
+          "Не использовать посторонний софт и носители на служебных устройствах",
+          "Осторожность к фишингу и социнженерии"
+        ],
+        sAwards: "Виды поощрений",
+        awards: [
+          "Объявление благодарности",
+          "Награждение Почётной грамотой",
+          "Предоставление отпуска досрочно",
+          "Ценный подарок",
+          "Присвоение внеочередного звания",
+          "Государственные награды (орден, медаль и др.)",
+          "Досрочное продвижение по службе"
+        ],
+        sPun: "Виды дисциплинарных взысканий",
+        punishments: [
+          "Предупреждение",
+          "Выговор",
+          "Строгий выговор",
+          "Лишение очередного отпуска",
+          "Временное ограничение по службе или понижение",
+          "Лишение присвоения очередного воинского звания (приостановление)",
+          "Лишение воинского звания",
+          "Увольнение с военной службы"
+        ],
+        s3: "Типовые ситуации",
+        cases: [
+          {q:"Опаздываешь на построение на 2 минуты. Что делать?", a:"Прибыть и доложить об опоздании."},
+          {q:"Нашёл чужую вещь в казарме.", a:"Сообщить дежурному и оформить находку."},
+          {q:"Нарушение безопасности на стрельбище.", a:"Немедленно остановить и сообщить инструктору."}
+        ],
+        s4: "Do / Don't",
+        dos: ["Выполняй приказ точно","Уважай товарищей","Бери ответственность"],
+        donts: ["Не нарушай тайком","Не оправдывай опоздание","Не игнорируй безопасность"],
+        s5: "Мини‑квиз (10 вопросов)",
+        quiz: [
+          {t:"Пришло подозрительное письмо.", opts:["Открою","Сообщу ИБ и не буду открывать","Перешлю друзьям"], ok:1},
+          {t:"Форма надета неправильно.", opts:["Сразу исправлю","Это стиль","Проигнорирую"], ok:0},
+          {t:"Я опоздал.", opts:["Тихо встану в строй","Доложу по уставу","Пусть прикроет друг"], ok:1},
+          {t:"Нашёл чужую вещь в казарме.", opts:["Заберу себе","Сообщу дежурному и оформлю находку","Спросить только у знакомых"], ok:1},
+          {t:"Нарушение безопасности на стрельбище.", opts:["Не обращать внимания","Немедленно остановить и сообщить инструктору","Пошутить и продолжить"], ok:1},
+          {t:"Хочется отойти с поста.", opts:["Попросить замены и отойти с разрешения","Уйти без разрешения","Попросить товарища прикрыть тайком"], ok:0},
+          {t:"Вошёл старший по званию.", opts:["Не вставать","Поздороваться неформально","Приветствовать по уставу"], ok:2},
+          {t:"Отбой, пришло уведомление на телефон.", opts:["Сразу отвечу","Выключу и соблюду тишину","Пользоваться тайком"], ok:1},
+          {t:"Как поступишь с конфиденциальными данными?", opts:["Отправлю в личный чат","Размещу в корпоративном хранилище с 2FA","Скопирую на личную флешку"], ok:1},
+          {t:"Свидетель дедовщины/травли.", opts:["Проигнорирую","Сообщу по команде или через доверенный канал","Сниму видео и разошлю"], ok:1}
+        ],
+        s6: "Ресурсы",
+        links: [
+          {txt:"Наша презентация (Canva)", href:"https://www.canva.com/design/DAG1HVESRV8/bKtfRwH1ThbKMyFDdEK3lg/view?utm_content=DAG1HVESRV8&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h2061857b3d"}
+        ]
+      }
+    };
+
+    // ===== Helpers =====
+    const el = id => document.getElementById(id);
+    const state = { lang: localStorage.getItem('tj_lang') || (navigator.language?.startsWith('kk') ? 'kz' : 'ru') };
+
+    // ===== Render =====
+    function apply() {
+      const L = content[state.lang];
+      // header + titles
+      el('brand').textContent = L.brand;
+      el('title').textContent = L.title;
+      el('subtitle').textContent = L.subtitle;
+      // section captions
+      el('s1').textContent = L.s1;
+      el('s2').textContent = L.s2;
+      el('s3').textContent = L.s3;
+      el('s4').textContent = L.s4;
+      el('s5').textContent = L.s5;
+      el('s6').textContent = L.s6;
+
+      // lists: основы + IT
+      const l1 = el('list1'); l1.innerHTML = '';
+      L.list1.forEach(x => { const li = document.createElement('li'); li.textContent = x; l1.appendChild(li); });
+      const l2 = el('list2'); l2.innerHTML = '';
+      L.list2.forEach(x => { const li = document.createElement('li'); li.textContent = x; l2.appendChild(li); });
+
+      // awards / punishments
+      el('sAwards').textContent = L.sAwards;
+      el('sPun').textContent   = L.sPun;
+      const aw = el('awardsList'); aw.innerHTML = '';
+      L.awards.forEach(x => { const li = document.createElement('li'); li.textContent = x; aw.appendChild(li); });
+      const pn = el('punList'); pn.innerHTML = '';
+      L.punishments.forEach(x => { const li = document.createElement('li'); li.textContent = x; pn.appendChild(li); });
+
+      // cases
+      const cases = el('cases'); cases.innerHTML = '';
+      L.cases.forEach(c => { const d = document.createElement('div'); d.className = 'card'; d.innerHTML = `<div class="q">${c.q}</div><div class="a">✅ ${c.a}</div>`; cases.appendChild(d); });
+
+      // do / don't
+      const dos = el('dos'); dos.innerHTML = '';
+      L.dos.forEach(x => { const s = document.createElement('span'); s.className = 'pill ok'; s.textContent = '✅ ' + x; dos.appendChild(s); });
+      const donts = el('donts'); donts.innerHTML = '';
+      L.donts.forEach(x => { const s = document.createElement('span'); s.className = 'pill no'; s.textContent = '⛔ ' + x; donts.appendChild(s); });
+
+      // quiz
+      const quiz = el('quiz'); quiz.innerHTML = '';
+      el('quizResult').textContent = '';
+      L.quiz.forEach((q, qi) => {
+        const b = document.createElement('div'); b.className = 'card';
+        const head = document.createElement('div'); head.className = 'q'; head.textContent = (qi + 1) + '. ' + q.t; b.appendChild(head);
+        q.opts.forEach((opt, oi) => {
+          const btn = document.createElement('button'); btn.className = 'btn'; btn.textContent = opt; btn.addEventListener('click', () => grade(qi, oi)); b.appendChild(btn);
+        });
+        quiz.appendChild(b);
+      });
+
+      // links
+      const links = el('links'); links.innerHTML = '';
+      L.links.forEach(x => { const li = document.createElement('li'); const a = document.createElement('a'); a.href = x.href; a.textContent = x.txt; a.target = '_blank'; a.rel = 'noopener noreferrer'; li.appendChild(a); links.appendChild(li); });
+    }
+
+    function grade(qi, oi) {
+      const L = content[state.lang];
+      const ok = L.quiz[qi].ok;
+      const res = el('quizResult');
+      if (oi === ok) { res.textContent = state.lang === 'kz' ? 'Дұрыс!' : 'Верно!'; res.style.color = '#34d399'; }
+      else { res.textContent = state.lang === 'kz' ? 'Қате. Қайта көр!' : 'Неверно. Попробуй ещё!'; res.style.color = '#f87171'; }
+    }
+
+    // ===== Self‑tests (console) =====
+    function runTests() {
+      const L = content[state.lang];
+      const tests = [];
+      tests.push({name:'list1 filled', pass: document.querySelectorAll('#list1 li').length === L.list1.length});
+      tests.push({name:'list2 filled', pass: document.querySelectorAll('#list2 li').length === L.list2.length});
+      tests.push({name:'awards filled', pass: document.querySelectorAll('#awardsList li').length === L.awards.length});
+      tests.push({name:'punishments filled', pass: document.querySelectorAll('#punList li').length === L.punishments.length});
+      tests.push({name:'cases rendered', pass: document.querySelectorAll('#cases .card').length === L.cases.length});
+      tests.push({name:'links count', pass: document.querySelectorAll('#links li').length === L.links.length});
+      const totalQuizButtons = L.quiz.reduce((a,q)=>a+q.opts.length,0);
+      tests.push({name:'quiz count = 10', pass: L.quiz.length === 10});
+      tests.push({name:'quiz buttons', pass: document.querySelectorAll('#quiz .btn').length === totalQuizButtons});
+      const allPass = tests.every(t => t.pass);
+      console.group('%cSelf‑tests', 'color:#93c5fd');
+      tests.forEach(t => console.log((t.pass?'✅':'❌'), t.name));
+      console.log(allPass ? 'ALL TESTS PASSED' : 'SOME TESTS FAILED');
+      console.groupEnd();
+    }
+
+    // ===== Events =====
+    el('kzBtn').addEventListener('click', () => { state.lang = 'kz'; localStorage.setItem('tj_lang','kz'); apply(); runTests(); });
+    el('ruBtn').addEventListener('click', () => { state.lang = 'ru'; localStorage.setItem('tj_lang','ru'); apply(); runTests(); });
+
+    // Initial render + tests
+    apply();
+    runTests();
+  </script>
+</body>
+</html>
